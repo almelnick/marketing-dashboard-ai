@@ -381,4 +381,3 @@ class MetaConnector:
                 return False, "No se pudieron obtener datos"
         except Exception as e:
             return False, f"Error en la conexión: {str(e)}"
-                '

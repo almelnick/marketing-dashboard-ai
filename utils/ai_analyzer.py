@@ -658,38 +658,9 @@ class AIAnalyzer:
             return json.dumps(report, indent=2, default=str)
         elif format == 'dict':
             return report
-        
+
         return report
-            {
-                'type': 'Imagen Estática',
-                'performance': 'medio',
-                'ctr': 2.1,
-                'cpc': 2.15,
-                'recommendation': 'Optimizar copy y call-to-action'
-            },
-            {
-                'type': 'Video Single',
-                'performance': 'bajo',
-                'ctr': 1.3,
-                'cpc': 3.45,
-                'recommendation': 'Considerar pausar o rediseñar'
-            }
-        ]
-        
-        for creative in creative_types:
-            creative_insights.append({
-                'creative_type': creative['type'],
-                'performance_level': creative['performance'],
-                'metrics': {
-                    'ctr': creative['ctr'],
-                    'cpc': creative['cpc']
-                },
-                'recommendation': creative['recommendation'],
-                'priority': 'alta' if creative['performance'] in ['alto', 'bajo'] else 'media'
-            })
-        
-        return creative_insights
-    
+
     def _analyze_audience_performance(self, combined_metrics):
         """Analizar performance de audiencias"""
         audience_insights = []
@@ -782,7 +753,7 @@ class AIAnalyzer:
     def _detect_anomalies(self, combined_metrics):
         """Detectar anomalías en los datos"""
         alerts = []
-        
+
         # Simular detección de anomalías
         anomalies = [
             {
@@ -792,3 +763,17 @@ class AIAnalyzer:
                 'description': 'CPC incrementó 45% en los últimos 3 días',
                 'impact': 'medio',
                 'recommendation': 'Revisar pujas y competencia'
+            }
+        ]
+
+        for anomaly in anomalies:
+            alerts.append({
+                'alert_type': anomaly['type'],
+                'metric_affected': anomaly['metric'],
+                'channel': anomaly['channel'],
+                'description': anomaly['description'],
+                'impact_level': anomaly['impact'],
+                'recommended_action': anomaly['recommendation']
+            })
+
+        return alerts

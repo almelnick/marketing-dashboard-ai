@@ -303,7 +303,23 @@ class IntelligentOnboarding:
             
             if priority_integrations:
                 st.markdown(f"#### Prioridad {priority.title()}")
-                
+
                 cols = st.columns(min(3, len(priority_integrations)))
                 for i, integration in enumerate(priority_integrations):
-                
+                    col_idx = i % len(cols)
+                    with cols[col_idx]:
+                        info = integration_info.get(integration, {})
+                        if st.checkbox(
+                            f"{info.get('icon', '📊')} {info.get('name', integration)}",
+                            key=f"integration_{integration}",
+                            help=info.get('description', '')
+                        ):
+                            selected_integrations.append(integration)
+
+        st.markdown("---")
+
+        if st.button("📝 Guardar y Continuar", type="primary"):
+            st.session_state.onboarding_data['selected_integrations'] = selected_integrations
+            st.session_state.onboarding_completed = True
+            st.success("¡Onboarding completado! Redirigiendo al dashboard...")
+            st.rerun()
